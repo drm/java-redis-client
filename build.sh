@@ -5,7 +5,7 @@ set -e
 
 mkdir -p bin;
 
-javac $(find src -name "*.java") $(find test -name "*.java") -d bin
+javac --release 11 $(find src -name "*.java") $(find test -name "*.java") -d bin
 (
     cd bin;
     jar -cvfe \
