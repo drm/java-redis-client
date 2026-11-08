@@ -43,16 +43,15 @@ public class Encoder {
 	}
 
 	/**
-	 * Write a long value in the "RESP Integers" format.
+	 * Write a long value as a "RESP Bulk String": a command is an array of bulk strings, so the server rejects
+	 * RESP integers as arguments.
 	 *
 	 * @param val The value to write.
 	 * @throws IOException Propagated from the output stream.
-	 * @link https://redis.io/topics/protocol#resp-integers
+	 * @link https://redis.io/topics/protocol#sending-commands-to-a-redis-server
 	 */
 	void write(long val) throws IOException {
-		out.write(':');
-		out.write(Long.toString(val).getBytes());
-		out.write(CRLF);
+		write(Long.toString(val).getBytes());
 	}
 
 	/**

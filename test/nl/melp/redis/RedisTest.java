@@ -40,6 +40,7 @@ public class RedisTest {
 		if (args.length == 0) {
 			testParse();
 			binaryTest();
+			numericArgumentTest();
 			managedTest();
 			integrationTest();
 			bufferSizePerformanceTest();
@@ -357,6 +358,15 @@ public class RedisTest {
 		);
 	}
 
+
+	public static void numericArgumentTest() throws IOException {
+		Redis.run((redis) -> {
+			redis.call("DEL", "numeric-argument-test");
+			assertEqual(5L, redis.<Long>call("INCRBY", "numeric-argument-test", 5L));
+			assertEqual(12L, redis.<Long>call("INCRBY", "numeric-argument-test", 7));
+			redis.call("DEL", "numeric-argument-test");
+		}, REDIS_HOST, REDIS_PORT);
+	}
 
 	public static void binaryTest() throws IOException {
 		byte[] bytes = new byte[1024];
